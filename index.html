@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>juan portfolio</title>
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header>
+        <div class="h1">
+        <a href="cambiar cuenta.html" target="_blank"><img class="imgPerfil" src="tubo tobo.jfif" alt="foto de perfil"></a>
+        <h3>TOBO</h3>
+        <a href="cambiar cuenta.html" target="_blank"><h5>cambiar cuenta</h5></a>
+        </div>
+
+        <div class="h2">
+            <h3>informacion personal</h3>
+            <h4>nombre: tobias</h4>
+            <h4>apellido: infante</h4>
+            <h4>edad: 22</h4>
+        </div>
+
+        <div class="h3">
+            <img class="imgEditar" src="lapiz2.png" alt="editar">
+        </div>
+    </header>
+
+    <section>
+
+        <h1>mis proyectos</h1>
+    <div class="contenedor">
+         <div class="carousel-container">
+        <div class="arrow arrow-left" onclick="moveLeft()">&#9664;</div>
+
+        <div class="carousel-item small pos-left">
+            <img src="cow.png" alt="Imagen izquierda">
+        </div>
+        <div class="carousel-item big pos-center">
+            <img src="agregar.png" alt="Imagen central">
+        </div>
+        <div class="carousel-item small pos-right">
+            <img src="xd.png" alt="Imagen derecha">
+        </div>
+        <div class="carousel-item small pos-top">
+            <img src="carta tyler.png" alt="Imagen superior">
+        </div>
+
+        <div class="arrow arrow-right" onclick="moveRight()">&#9654;</div>
+    </div>
+
+    <script>
+        const items = document.querySelectorAll(".carousel-item");
+        const positions = ["pos-left", "pos-center", "pos-right", "pos-top"];
+        const sizes = ["small", "big", "small", "small"];
+
+        function moveRight() {
+            positions.unshift(positions.pop());
+            sizes.unshift(sizes.pop());
+            applyPositions();
+        }
+
+        function moveLeft() {
+            positions.push(positions.shift());
+            sizes.push(sizes.shift());
+            applyPositions();
+        }
+
+        function applyPositions() {
+            items.forEach((item, index) => {
+                item.className = `carousel-item ${sizes[index]} ${positions[index]}`;
+            });
+        }
+    </script>
+
+        <a class="imgAgregar" href="agregar.html" target="_blank"><img class="imgAgregar" src="agregar.png" alt="agregar"></a>
+
+    </div>
+    </section>
+
+    <footer>
+        <a href="">contctanos</a>
+        <a href="">preguntas frecuentes</a>
+        <a href="">sobre nosotros</a>
+    </footer>
+
+</body>
+</html>
